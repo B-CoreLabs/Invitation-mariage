@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale= 1.0"/>
+	<title> Validation Invitation - Mariage Mirielle & Emmanuel</title>
+	<style>
+		body {
+			font-family: 'Montserrat', Arial, sans-serif;
+			background: linear-gradient(135deg, #f7f2ee, #ffffff);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100vh;
+			margin: 0;
+		}
+		.card {
+			background: white;
+			padding: 40px;
+			border-radius: 16px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+			max-width: 420px;
+			width: 90%;
+			text-align: center;
+		}
+		h1{
+			font-family: 'playfair Display', serif;
+			margin-bottom: 10px;
+		}
+		input{
+			width: 100%;
+			padding: 12px;
+			margin-top: 20px;
+			border-radius: 8px;
+			border: 1px solid #ccc;
+			font-size: 16px;
+		}
+		button{
+			margin-top: 20px;
+			padding: 12px 24px;
+			border: none;
+			border-radius: 8px;
+			background: #2f6f4e;
+			color: white;
+			font-size: 16px;
+			cursor: pointer;
+		}
+		.result {
+			margin-top: 25px;
+			font-size: 18px;
+			font-weight: bold;
+		}
+		.valid {color: #2f6f4e;}
+		.invalid{ color:#c0392b;}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h1>Mariage de Mireille et Emmanuel</h1>
+		<p>Validation officielle de l'invitation</p>
+
+		<input type="text" id="code"  placeholder="Entrez le code d'invitation"/>
+		<button onclick="ValidateCode()">Valider</button>
+
+		<div id="result" class="result"></div>
+	</div>
+
+	<script>
+		//code valides (à personnaliser)
+		const validCodes = [
+			"ME-INV-001"
+			"ME-INV-002"
+			"ME-INV-OO3"
+			"VIP-ME-010"
+		];
+		function validation() {
+			const input = document.getElementById('code').value.trim();
+			const result = document.getElemeentById('result');
+
+			if (validCodes.includes(input)) {
+				result.textcontent = "invitation valide Bienvenue au mariage!";
+				result.className = "result valid";
+			}else{
+				result.textContent = "Invitation invalid veuillez vérifier votre code.";
+				result.className = " result invalid";
+			}
+		}
+	</script>
+</body>
+</html>
